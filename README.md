@@ -13,6 +13,7 @@ Making a presentation usually means researching a topic, writing an outline, fil
 - Body text is generated for each slide based on its title
 - The text is automatically condensed to a length suitable for a slide
 - Content can be edited before it is placed on the slide
+- Speaker notes are generated alongside the slide content
 - Layouts with several paragraphs get one paragraph per text box
 
 # 3. Image Generation
@@ -21,15 +22,19 @@ Making a presentation usually means researching a topic, writing an outline, fil
 - Pick the images to use; layouts can hold one or two images
 - If no image is chosen, a blank placeholder is used instead
 
-# 4. Layouts and Colors
+# 4. Language
+- The interface and the generated content are in English by default
+- A toggle on the home page (English / Chinese) switches everything to Traditional Chinese, including prompts, slide text, and the file name
+
+# 5. Layouts and Colors
 - 12 slide layouts: text only, single image, two images, and multiple paragraphs
 - Each slide can use a different layout, chosen from numbered previews
 - Theme color and text color can be customized
 
-# 5. Exported Presentation
+# 6. Exported Presentation
 - A cover slide, table of contents, and closing slide are added automatically
 - Speaker notes are written into each slide
-- The file is saved as `簡報_YYYYMMDD_HHMMSS.pptx` in the project folder, and a dialog shows where it was saved
+- The file is saved as `presentation_YYYYMMDD_HHMMSS.pptx` in the project folder, and a dialog shows where it was saved
 
 # Installation & Setup
 
@@ -51,21 +56,21 @@ OPENAI_API_KEY=<your OpenAI API key>
 ```
 
 ### 3. Check the image assets
-These files must be in the project folder:
+These files must be in the `assets` folder next to the notebook:
 - `ppt1.png` – `ppt12.png`: layout previews
 - `white.png`: blank image placeholder
 
 ### 4. Start the app
-1. Open `專題實驗_done.ipynb` and select the Python environment as the kernel
+1. Open `ai_presentation_generator.ipynb` and select the Python environment as the kernel
 2. Run the cells in order, from section 1 to section 7
 3. The app window opens; the last cell keeps running until the window is closed
 
 # Usage
-1. Enter a topic and click 開始 (Start)
-2. Enter the number of slides and click 生成標題 (Generate titles), then 下一步 (Next)
-3. Choose a layout (1–12) and click 下一步 (Next)
-4. Click 生成內文 (Generate content), edit if needed, then click 下一步 (Next)
-5. For layouts with images, enter a keyword, click 生成圖片 (Generate images), select images, and click 完成本頁 (Finish page)
+1. Choose **English** or **Chinese** in the top-right corner, enter a topic, and click **Start**
+2. Enter the number of slides and click **Generate titles**; edit the titles if needed, then click **Next**
+3. Choose a layout (1–12) and click **Next**
+4. Choose how to generate the content, click **Generate**, edit if needed, then click **Next**
+5. For layouts with images, enter a keyword, click **Generate images**, **Select** the images to use, and click **Finish**
 6. Repeat steps 3–5 for every slide; the presentation is saved automatically at the end
 
 # Tech Stack
@@ -84,17 +89,18 @@ These files must be in the project folder:
 
 ```
 .
-├── 專題實驗_done.ipynb        # Main program
+├── ai_presentation_generator.ipynb   # Main program
 │   ├── 0. Install packages
-│   ├── 1. Imports, API key, and model settings
-│   ├── 2. Shared functions (OpenAI calls, shape transparency)
+│   ├── 1. Imports, API key, settings, and language text
+│   ├── 2. Shared functions (OpenAI calls, text helpers, shape transparency)
 │   ├── 3. Cover and table of contents
 │   ├── 4. 12 slide layouts
 │   ├── 5. Closing slide and saving
 │   ├── 6. User interface
 │   └── 7. Launch
-├── ppt1.png – ppt12.png      # Layout previews
-├── white.png                 # Blank image placeholder
+├── assets
+│   ├── ppt1.png – ppt12.png      # Layout previews (numbered)
+│   └── white.png                 # Blank image placeholder
 ├── .env                      # API key (not committed)
 ├── .gitignore
 └── README.md
