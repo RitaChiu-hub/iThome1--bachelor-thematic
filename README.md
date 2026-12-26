@@ -3,6 +3,10 @@
 # Overview
 Making a presentation usually means researching a topic, writing an outline, filling in every slide, searching for suitable images, and then arranging all of it by hand. This project automates that process: enter a topic, and the app uses AI to generate slide titles, body text, and images, lets you pick a layout for each slide, and exports an editable PowerPoint (.pptx) file that is ready to present or refine.
 
+
+https://github.com/user-attachments/assets/82f40dcf-0e3d-40c2-95b1-d94d12999728
+
+
 # Features
 # 1. Title Generation
 - Enter a topic and the number of slides
