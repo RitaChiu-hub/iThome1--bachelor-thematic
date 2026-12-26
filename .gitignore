@@ -1,0 +1,13 @@
+# API keys
+.env
+
+# Files generated while running the program
+pic*.png
+img*.png
+presentation_*.pptx
+簡報_*.pptx
+
+# System and editor files
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
